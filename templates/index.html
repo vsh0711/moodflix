@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}MoodFlix — What's your mood?{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>What are you in the mood for?</h1>
+    <p class="subtitle">
+        Type a mood, genre, or vibe — we'll find the best web series 
+        across Netflix, Prime, Hotstar and more.
+    </p>
+
+    <form action="{{ url_for('recommend') }}" method="POST" class="search-form">
+        <div class="input-wrapper">
+            <input
+                type="text"
+                name="query"
+                id="query"
+                placeholder="e.g. dark psychological thriller, feel good comedy..."
+                autocomplete="off"
+                autofocus
+                required
+            />
+            <button type="submit" id="search-btn">
+                <span id="btn-text">Find Shows</span>
+                <span id="btn-loader" class="hidden">Searching...</span>
+            </button>
+        </div>
+    </form>
+
+    {% if error %}
+        <p class="error-msg">{{ error }}</p>
+    {% endif %}
+
+    <div class="mood-chips">
+        <span class="chips-label">Try:</span>
+        <button class="chip" onclick="setQuery('dark thriller')">dark thriller</button>
+        <button class="chip" onclick="setQuery('feel good comedy')">feel good comedy</button>
+        <button class="chip" onclick="setQuery('mind bending sci fi')">mind bending sci fi</button>
+        <button class="chip" onclick="setQuery('romantic drama')">romantic drama</button>
+        <button class="chip" onclick="setQuery('crime mystery')">crime mystery</button>
+    </div>
+</section>
+
+{% endblock %}

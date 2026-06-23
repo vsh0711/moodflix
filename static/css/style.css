@@ -1,0 +1,288 @@
+/* ── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-primary:     #0f0f13;
+    --bg-secondary:   #1a1a24;
+    --bg-card:        #22223a;
+    --accent:         #e50914;
+    --accent-hover:   #ff1a26;
+    --text-primary:   #ffffff;
+    --text-secondary: #a0a0b8;
+    --text-muted:     #606078;
+    --border:         #2e2e45;
+    --success:        #21d07a;
+    --radius:         12px;
+    --radius-sm:      6px;
+    --shadow:         0 4px 24px rgba(0,0,0,0.4);
+    --transition:     0.2s ease;
+
+    /* Platform brand colors */
+    --netflix:        #e50914;
+    --prime:          #00a8e1;
+    --hotstar:        #1f80e0;
+    --apple:          #a2aaad;
+    --zee5:           #8b2fc9;
+    --sonyliv:        #0057ff;
+    --jiocinema:      #6b21a8;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Navbar ─────────────────────────────────────────────── */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 40px;
+    background: rgba(15,15,19,0.95);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.tagline {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    flex: 1;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+}
+
+/* ── Hero Section ───────────────────────────────────────── */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 80px 0 40px;
+    gap: 20px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #ffffff 0%, #a0a0b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 500px;
+}
+
+/* ── Search Form ────────────────────────────────────────── */
+.search-form {
+    width: 100%;
+    max-width: 620px;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 0;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color var(--transition);
+    background: var(--bg-secondary);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(229,9,20,0.15);
+}
+
+.input-wrapper input {
+    flex: 1;
+    padding: 14px 18px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-wrapper button {
+    padding: 14px 24px;
+    background: var(--accent);
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background var(--transition);
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+}
+
+.input-wrapper button:hover {
+    background: var(--accent-hover);
+}
+
+/* ── Mood Chips ─────────────────────────────────────────── */
+.mood-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.chips-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.chip {
+    padding: 6px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: 'Inter', sans-serif;
+}
+
+.chip:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+    background: rgba(229,9,20,0.08);
+}
+
+/* ── Error Message ──────────────────────────────────────── */
+.error-msg {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+/* ── Results Header ─────────────────────────────────────── */
+.results-header {
+    margin-bottom: 32px;
+}
+
+.back-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    display: inline-block;
+    margin-bottom: 12px;
+    transition: color var(--transition);
+}
+
+.back-link:hover {
+    color: var(--text-primary);
+}
+
+.results-header h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.query-highlight {
+    color: var(--accent);
+}
+
+.genre-seeds {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.seed-tag {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* ── Shows Grid ─────────────────────────────────────────── */
+.shows-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* ── Show Card ──────────────────────────────────────────── */
+.show-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    gap: 0;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.show-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+}
+
+.show-poster {
+    width: 90px;
+    min-height: 130px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.poster-placeholder {
+    width: 90px;
+    min-height: 130px;
+    background: var(--bg-secondary);
+    display: flex;

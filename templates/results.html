@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}MoodFlix — Results for "{{ query }}"{% endblock %}
+
+{% block content %}
+
+<section class="results-header">
+    <a href="{{ url_for('index') }}" class="back-link">← Search again</a>
+    <h2>Results for <span class="query-highlight">"{{ query }}"</span></h2>
+
+    <p class="genre-seeds">
+        Genre seeds used: 
+        {% for genre in genre_seeds %}
+            <span class="seed-tag">{{ genre }}</span>
+        {% endfor %}
+    </p>
+</section>
+
+{% if error %}
+    <div class="empty-state">
+        <p>{{ error }}</p>
+        <a href="{{ url_for('index') }}" class="btn-primary">Try another mood</a>
+    </div>
+
+{% elif shows %}
+    <div class="shows-grid">
+        {% for show in shows %}
+        <div class="show-card">
+
+            {% if show.image_url %}
+                <img 
+                    src="{{ show.image_url }}" 
+                    alt="{{ show.title }}" 
+                    class="show-poster"
+                    onerror="this.style.display='none'"
+                />
+            {% else %}
+                <div class="poster-placeholder">🎬</div>
+            {% endif %}
+
+            <div class="show-info">
+                <h3 class="show-title">{{ show.title }}</h3>
+
+                <div class="show-meta">
+                    {% if show.year %}
+                        <span class="meta-item">{{ show.year }}</span>
+                    {% endif %}
+                    {% if show.rating %}
+                        <span class="meta-item rating">⭐ {{ show.rating / 10 | round(1) }}</span>
+                    {% endif %}
+                    <span class="meta-item score">
+                        Match: {{ (show.similarity_score * 100) | round(1) }}%
+                    </span>
+                </div>
+
+                <p class="show-overview">
+                    {{ show.overview[:150] }}{% if show.overview|length > 150 %}...{% endif %}
+                </p>
+
+                <div class="genre-tags">
+                    {% for genre in show.genres[:3] %}
+                        <span class="genre-tag">{{ genre }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="platform-badges">
+                    {% for platform, link in show.platform_links.items() %}
+                        <a href="{{ link }}" target="_blank" class="platform-badge platform-{{ platform }}">
+                            {{ platform | capitalize }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <div class="empty-state">
+        <p>No shows found for this mood. Try something different.</p>
+        <a href="{{ url_for('index') }}" class="btn-primary">Go back</a>
+    </div>
+{% endif %}
+
+{% endblock %}
